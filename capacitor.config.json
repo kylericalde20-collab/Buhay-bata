@@ -1,0 +1,7 @@
+{
+  "appId": "com.batagames.buhaybata",
+  "appName": "Buhay Bata",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "cleartext": true, "allowNavigation": ["*"] },
+  "android": { "allowMixedContent": true }
+}

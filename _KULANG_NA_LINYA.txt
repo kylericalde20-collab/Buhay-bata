@@ -1,0 +1,5 @@
+narrator	tatlong_beses_nang_tinawag_ni_tatay_67f0.wav	Tatlong beses nang tinawag ni Tatay Badong si (PANGALAN NG MANLALARO)... pero hindi siya sumunod.
+cess	name_dali_sumali_ka_maglalaro_kami_8d3f.wav	(PANGALAN NG MANLALARO)! DALI, SUMALI KA! MAGLALARO KAMI NG DOKTOR KWAK KWAK!
+narrator	mula_sa_malayo_may_malakas_na_8e63.wav	Mula sa malayo, may malakas na tumawag...
+narrator	ilang_beses_nang_tinawag_ni_nanay_9858.wav	Ilang beses nang tinawag ni Nanay si (PANGALAN NG MANLALARO)... pero hindi siya sumunod.
+narrator	tatlong_beses_nang_tinawag_ni_tatay_67f0.wav	Tatlong beses nang tinawag ni Tatay Badong si (PANGALAN NG MANLALARO)... pero hindi siya sumunod.

@@ -1,0 +1,34 @@
+BATA GAMES - ISANG ZIP PARA SA LAHAT (website + online + APK + desktop apps)
+
+NASA LOOB:
+  index.html, menu/, play/, multi/, assets/ ... = ANG WEBSITE (ito ang bubukas sa Vercel)
+  play/   = laro sa browser/phone (Kabanata 1 demo at Kabanata 2)
+  menu/   = main menu ng laro (MAGLARO / PLAY ONLINE / I-DOWNLOAD)
+  online/ = MALAYANG MUNDO ONLINE: mag-host sa browser lang, sumali gamit ang code/QR/listahan ng lobby sa parehong Wi-Fi (walang download)
+  api/lobby.js = listahan ng lobby sa parehong Wi-Fi (Vercel serverless)
+  multi/  = LAN mode (para sa host na may Node.js o desktop app)
+  game/   = BUONG Java game (para sa desktop app)
+  .github/workflows/build.yml = gumagawa ng Android APK + Windows/Mac/Linux apps (libre sa GitHub)
+
+PAANO (isang beses lang):
+ 1. GitHub: gumawa ng repo, i-upload ang LAHAT ng laman ng zip na ito (kasama ang .github folder).
+    Settings > Actions > General > Workflow permissions > "Read and write permissions" > Save.
+ 2. Vercel: Add New > Project > Import ang repo > Deploy. (Walang babaguhin.)
+    Kung hindi lumabas ang repo: "Adjust GitHub App Permissions" > piliin ang repo.
+ 3. Sa GitHub, tab na Actions: hintayin matapos ang "Build Buhay Bata apps" (5-10 min).
+    Gagawa ito ng Release na may Buhay-Bata.apk, Windows, Mac at Linux app.
+    Awtomatiko ring ina-update ang download links ng website, at magre-redeploy ang Vercel.
+ 4. Website mo na ang may lahat: laruin sa browser/phone, i-install bilang app, i-download ang APK, at Malayang Mundo online.
+
+TANDAAN:
+ - Ang online (Malayang Mundo) ay para sa mga nasa parehong Wi-Fi o hotspot; kailangan may mag-host (desktop app > PLAY ONLINE, o Malayang-Mundo-Host.zip na may Node.js).
+ - Hindi ko natest ang GitHub build o ang APK sa totoong phone. Kung may pulang error sa Actions, ipakita sa akin.
+ - iPhone: Safari > Share > Add to Home Screen (walang APK sa iPhone).
+
+=== MALAYANG MUNDO ONLINE (walang download) ===
+ - Menu > PLAY ONLINE > MALAYANG MUNDO > "MAG-HOST / SUMALI ONLINE".
+ - HOST: pindutin ang HOST. Ang browser tab ng host ang nagpapatakbo ng laro. Lalabas ang 4-letrang KODIGO at QR.
+ - JOIN: lalabas sa listahan ang lobby kung nasa parehong Wi-Fi (FOUND n GAMES), o ilagay ang kodigo, o i-scan ang QR. Kahit dalawang tao lang, puwede.
+ - Gumagamit ng libreng PeerJS cloud para magkakonekta ang mga browser (kailangan ng internet). Hindi ko ito natest sa totoong internet/phones; natest ko lang ang lohika gamit ang kunwaring koneksyon.
+ - Habang naglalaro, huwag isara ang tab ng host. Ang tab ng host ay dapat bukas (puwedeng background).
+ - Ang listahan ng "nasa parehong Wi-Fi" ay sa public IP nakabase at nasa memory ng Vercel (best effort). Kung hindi lumabas, gamitin ang kodigo o QR.

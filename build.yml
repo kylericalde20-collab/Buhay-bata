@@ -1,0 +1,121 @@
+name: Build Buhay Bata apps
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm install
+      - name: Copy the website into the app
+        run: |
+          mkdir -p www
+          cp -r index.html menu multi online play assets exit.js manifest.webmanifest sw.js app-config.js www/
+          mkdir -p www/downloads
+      - name: Add Android + icon
+        run: |
+          npx cap add android
+          mkdir -p resources && cp www/assets/icon-512.png resources/icon.png
+          npx @capacitor/assets generate --android || true
+          # landscape + fullscreen + LAN (cleartext) multiplayer
+          sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" /><uses-permission android:name="android.permission.CAMERA" /><uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />#' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BuhayBata-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Buhay-Bata.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rel-android
+          path: Buhay-Bata.apk
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Compile and package the full Java game
+        shell: bash
+        run: |
+          mkdir -p build/classes build/input
+          javac -encoding UTF-8 -d build/classes game/*.java
+          printf 'Main-Class: BuhayBataVer2\n' > build/manifest.txt
+          jar cfm build/input/BuhayBata.jar build/manifest.txt -C build/classes .
+          for d in music voice multiplayer images; do [ -d game/$d ] && cp -r game/$d build/input/ || true; done
+          T=app-image
+          [ "$RUNNER_OS" = "macOS" ] && T=dmg
+          [ "$RUNNER_OS" = "Linux" ] && T=app-image
+          jpackage --type $T --name "Buhay Bata" --app-version 1.0.0 --input build/input --main-jar BuhayBata.jar --main-class BuhayBataVer2 --dest dist
+      - name: Zip Windows/Linux app
+        if: runner.os != 'macOS'
+        shell: bash
+        run: cd dist && 7z a -tzip ../BuhayBata-${{ runner.os }}.zip "Buhay Bata" || zip -r ../BuhayBata-${{ runner.os }}.zip "Buhay Bata"
+      - uses: actions/upload-artifact@v4
+        if: runner.os != 'macOS'
+        with:
+          name: BuhayBata-${{ runner.os }}
+          path: BuhayBata-${{ runner.os }}.zip
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: BuhayBata-Mac
+          path: dist/*.dmg
+      - name: Rename dmg
+        if: runner.os == 'macOS'
+        run: cp dist/*.dmg BuhayBata-Mac.dmg
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: rel-mac
+          path: BuhayBata-Mac.dmg
+      - uses: actions/upload-artifact@v4
+        if: runner.os != 'macOS'
+        with:
+          name: rel-${{ runner.os }}
+          path: BuhayBata-${{ runner.os }}.zip
+
+  release:
+    needs: [android, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the website download buttons at this repo (auto)
+        run: |
+          sed -i "s#window.BATA_REPO = \".*\";#window.BATA_REPO = \"${{ github.repository }}\";#" app-config.js
+          if ! git diff --quiet; then
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git commit -am "Auto: set download repo [skip ci]"
+            git push
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rel-*
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Buhay Bata (latest)
+          make_latest: true
+          files: out/*

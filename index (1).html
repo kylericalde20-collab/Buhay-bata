@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1747">
+<script src="../app-config.js"></script><link rel="manifest" href="../manifest.webmanifest"><title>Main Menu – Buhay Bata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#120a22;overflow:hidden;font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;color:#fff;touch-action:manipulation}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;margin:-360px 0 0 -640px;width:1280px;height:720px;transform-origin:center;flex:none;overflow:hidden;background:#2b1747;image-rendering:pixelated}
+.px{image-rendering:pixelated}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+#shade{position:absolute;inset:0;background:rgba(20,12,40,.6);opacity:0;transition:opacity .35s}
+.cloud,.kite{position:absolute;image-rendering:pixelated}
+#logo{position:absolute;left:50%;top:34px;width:760px;transform:translateX(-50%);filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+#sub{position:absolute;left:0;right:0;top:186px;text-align:center;font-size:13px;letter-spacing:2px;color:#ffe9b0;text-shadow:2px 2px 0 #3b1a4a}
+/* title buttons */
+#title{position:absolute;inset:0}
+.mb{position:absolute;left:50%;width:560px;height:62px;transform:translateX(-50%);border:0;border-radius:12px;font:inherit;font-size:22px;color:#fff;background:rgba(60,34,50,.88);box-shadow:inset 0 0 0 3px rgba(255,255,255,.1);cursor:pointer;letter-spacing:2px}
+.mb.on{background:#f6efe9;color:#1b1030;box-shadow:inset 0 0 0 3px #fff}
+.mb small{display:block;font-size:10px;margin-top:6px;opacity:.7}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:#ffe9b0;text-shadow:2px 2px 0 #000}
+/* play screen */
+#play{position:absolute;inset:0;display:none}
+.tabs{position:absolute;left:68px;right:68px;top:28px;height:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tab{border:0;border-radius:14px;font:inherit;font-size:30px;color:#fff;background:rgba(15,12,35,.8);box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);cursor:pointer}
+.tab.on{background:#2fd6c4;color:#13203a}
+.cards{position:absolute;left:50px;right:50px;top:134px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px;height:482px}
+.card{position:relative;border-radius:18px;background:rgba(28,22,66,.84);box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);padding:22px 26px;text-align:center;cursor:pointer}
+.card.sel{box-shadow:inset 0 0 0 5px #2fd6c4;background:rgba(28,30,80,.92);transform:translateY(-8px) scale(1.02)}
+.card .th{width:100%;height:216px;border-radius:6px;overflow:hidden;position:relative;background:#000}
+.card .th img{width:100%;height:100%;object-fit:cover}
+.card .th.lk:after{content:"";position:absolute;left:50%;top:50%;width:44px;height:32px;margin:-6px 0 0 -22px;background:#f6efe9;border-radius:2px}
+.card .th.lk:before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-30px 0 0 -13px;border:6px solid #f6efe9;border-bottom:0;border-radius:14px 14px 0 0}
+.card h3{margin-top:14px;font-size:34px;color:#ffd98a;text-shadow:3px 3px 0 #5b3a1a;font-weight:400}
+.card p{margin-top:10px;font-size:15px;line-height:1.45;color:#e8e3f3;min-height:44px}
+.card .st{margin-top:10px;font-size:16px;color:#7ee08a}.card .st.soon{color:#ff8a5c}.card .st.ok{color:#8ae8a0}
+.card .go{position:absolute;left:26px;right:26px;bottom:18px;height:56px;border-radius:12px;border:0;font:inherit;font-size:22px;background:rgba(15,12,35,.75);color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.14);cursor:pointer}
+.card.sel .go{background:#f6efe9;color:#13203a}
+.card .go[disabled]{opacity:.55;cursor:default}
+#bk{position:absolute;left:30px;bottom:26px;height:58px;padding:0 26px;border:0;border-radius:12px;background:rgba(15,12,35,.85);color:#fff;font:inherit;font-size:22px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);cursor:pointer;z-index:3}
+.panel{position:absolute;left:68px;right:68px;top:128px;height:488px;border-radius:18px;background:rgba(15,12,40,.86);box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);padding:34px 40px;display:none}
+.panel h2{font-size:34px;color:#ffd98a;text-shadow:3px 3px 0 #5b3a1a;font-weight:400;margin-bottom:18px}
+.panel p{font-size:18px;line-height:1.7;color:#e8e3f3;margin-bottom:22px}
+.panel .big{display:inline-block;height:76px;line-height:76px;padding:0 40px;border-radius:12px;background:#2fd6c4;color:#13203a;font-size:24px;text-decoration:none;margin:6px 14px 6px 0;border:0;font-family:inherit;cursor:pointer}
+.panel .big.alt{background:#f6efe9}
+.row{display:flex;justify-content:space-between;align-items:center;background:rgba(40,34,90,.8);border-radius:10px;padding:16px 22px;margin-bottom:12px;font-size:18px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1);cursor:pointer}
+.row b{font-weight:400;color:#ffd98a}.row span{font-size:14px;color:#8ae8a0}.row span.l{color:#ff8a5c}
+#kids{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none}
+#kids canvas{position:absolute;bottom:6px;image-rendering:pixelated}
+/* top buttons */
+.top{position:absolute;top:14px;z-index:8;border:0;border-radius:10px;font:inherit;font-size:14px;padding:11px 14px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+#xit{right:16px;background:#d93a2b;color:#fff}#snd{left:16px;background:#f6efe9;color:#13203a}
+#tap{position:absolute;inset:0;z-index:20;background:rgba(10,6,24,.82);display:grid;place-items:center;text-align:center;font-size:24px;line-height:2;cursor:pointer}
+#tap b{display:block;font-size:46px;color:#ffd98a;font-weight:400;margin-bottom:22px;text-shadow:4px 4px 0 #5b3a1a}
+#dl{position:absolute;inset:0;z-index:15;background:rgba(10,6,24,.82);display:none;place-items:center}
+#dl div{width:760px;background:#1b1442;border-radius:18px;padding:36px;text-align:center;box-shadow:inset 0 0 0 4px #2fd6c4}
+#dl h2{font-size:30px;color:#ffd98a;font-weight:400;margin-bottom:18px}#dl p{font-size:17px;line-height:1.7;margin-bottom:24px;color:#e8e3f3}
+#dl a,#dl button{display:inline-block;margin:6px;padding:20px 30px;border-radius:12px;font:inherit;font-size:20px;border:0;text-decoration:none;cursor:pointer;background:#2fd6c4;color:#13203a}
+#dl button{background:#f6efe9}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<img id="bg" class="px" src="assets/sc_sunset.png" alt="">
+<div id="shade"></div>
+<div id="sky"></div>
+<div id="kids"></div>
+
+<div id="title">
+ <img id="logo" class="px" src="assets/logo.png" alt="Buhay Bata">
+ <div id="sub">ANG KUWENTO NG BARANGAY MAY BITAW</div>
+ <button class="mb" style="top:262px" data-a="play">MAGLARO</button>
+ <button class="mb" style="top:340px" data-a="mm">PLAY ONLINE</button>
+ <button class="mb" style="top:418px" data-a="dl">I-DOWNLOAD ANG BUONG LARO</button>
+ <button class="mb" style="top:496px" data-a="exit">LUMABAS SA LARO</button>
+ <div class="hint">ARROW KEYS + ENTER = PUMILI &nbsp;&nbsp; I-TAP ANG PINDUTAN</div>
+</div>
+
+<div id="play">
+ <div class="tabs"><button class="tab on" data-t="0">KABANATA</button><button class="tab" data-t="1">MALAYANG MUNDO</button><button class="tab" data-t="2">ANG LARO KO</button></div>
+ <div class="cards" id="p0">
+  <div class="card" data-c="0"><div class="th"><img class="px" src="assets/sc_morning.png" alt=""></div><h3>KABANATA 1</h3><p>ANG UMAGA SA BARANGAY MAY BITAW</p><div class="st">SIMULAN · WEB DEMO</div><button class="go">PUMILI</button></div>
+  <div class="card" data-c="1"><div class="th"><img class="px" src="assets/sc_sunset.png" alt=""></div><h3>KABANATA 2</h3><p>ANG HAPON AT GABI</p><div class="st ok">TAPOS ✓ · LARUIN SA PHONE</div><button class="go">PUMILI</button></div>
+  <div class="card" data-c="2"><div class="th lk"><img class="px" src="assets/sc_night.png" alt=""></div><h3>KABANATA 3</h3><p>ANG KUWENTO NI LOLO<br>MALAPIT NA!</p><div class="st soon">MALAPIT NA</div><button class="go" disabled>MALAPIT NA</button></div>
+ </div>
+ <div class="panel" id="p1"><h2>MALAYANG MUNDO</h2><p>Hanggang 12 bata sa parehong Wi-Fi. Magtipon sa kubo sa puno, agawin ang watawat ng 4 na kuta, at magtayo ng depensa para sa sarili mong lupa.</p>
+  <button class="big" id="onl" style="background:#5fd068">MAG-HOST / SUMALI ONLINE</button><div style="font-size:14px;color:#cfd8ff;margin:4px 0 14px">Walang download. Mag-host ng lobby sa browser, o sumali gamit ang code/QR. Lalabas ang mga lobby sa parehong Wi-Fi mo.</div>
+  <div id="found" style="font-size:26px;color:#fff4dc;margin:4px 0 2px">O KUNG MAY HOST SA WI-FI (LAN): I-SCAN ANG QR</div><div id="fsub" style="font-size:14px;color:#9fb0e8;margin-bottom:12px">(PARA SA HOST NA MAY NODE.JS / DESKTOP APP)</div>
+  <button class="big" id="scan">I-SCAN ANG QR</button><input id="ip" inputmode="decimal" autocomplete="off" placeholder="192.168.1.5" style="height:76px;width:260px;border-radius:12px;border:0;padding:0 16px;font:inherit;font-size:22px;margin:6px 10px 6px 0"><button class="big alt" id="go">PUMASOK</button>
+  <video id="cam" playsinline muted style="display:none;width:240px;border-radius:10px;margin-top:8px"></video>
+  <p id="scanmsg" style="font-size:14px;margin:10px 0 0">Sa iPhone: buksan ang camera app at i-scan ang QR ng host. Mag-host: sa Java game, MALAYANG MUNDO &rarr; MAG-HOST, o gamitin ang <a href="../downloads/Malayang-Mundo-Host.zip" download style="color:#2fd6c4">HOST KIT</a>.</p>
+ </div>
+ <div class="panel" id="p2"><h2>ANG LARO KO</h2><p style="margin-bottom:14px">Mga larong na-unlock mo mula sa mga kabanata.</p>
+  <div class="row" data-g="demo"><b>MGA UTOS NI NANAY</b><span>KABANATA 1 · LARUIN</span></div>
+  <div class="row" data-g="demo"><b>TUMBANG LATA (JOEM)</b><span>KABANATA 1 · LARUIN</span></div>
+  <div class="row" data-g="full"><b>JACK EN POY · SIPA · PANGINGISDA</b><span class="l">FULL VERSION</span></div>
+  <div class="row" data-g="full"><b>SARANGGOLA, GITARA, SAPA, GAGAMBA...</b><span class="l">FULL VERSION</span></div></div>
+ <button id="bk">&lt; BUMALIK</button>
+ <div class="hint">KALIWA/KANAN = PUMILI &nbsp; ENTER = BUKSAN &nbsp; TAB = LIPAT NG TAB &nbsp; ESC = BUMALIK</div>
+</div>
+
+<button class="top" id="snd">♪ ON</button>
+<button class="top" id="xit" data-exit>✕ LUMABAS</button>
+
+<div id="dl"><div><h2>BUONG LARO</h2><p>I-install ang laro sa phone o laptop (parang app, walang zip) para laruin kahit offline. Demo ito ng unang kalahati ng Kabanata 1. Nasa buong laro ang Kabanata 2 (tapos na!), ang lahat ng mini-games at ang Malayang Mundo.</p>
+ <a id="dli" href="#">📲 I-INSTALL ANG LARO</a><a id="dlz" data-app="android" href="#" download style="background:#f6efe9;font-size:15px">⬇ ANDROID APP (.APK)</a><a data-app="windows" href="#" download style="background:#f6efe9;font-size:15px">⬇ WINDOWS</a><a data-app="mac" href="#" download style="background:#f6efe9;font-size:15px">⬇ MAC</a><a data-app="linux" href="#" download style="background:#f6efe9;font-size:15px">⬇ LINUX</a><p id="dlm" style="font-size:14px;margin-top:10px"></p><button id="dlx">SA SUSUNOD NA LANG</button></div></div>
+<div id="tap"><div><b>BUHAY BATA</b>I-TAP PARA MAGSIMULA</div></div>
+</div></div>
+
+<audio id="mus" src="assets/menu.mp3" loop preload="auto"></audio>
+<script src="../exit.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st=$('#stage');
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+/* drifting clouds + swaying kites */
+const sky=$('#sky'),cl=[],kt=[];
+for(let i=0;i<5;i++){const e=document.createElement('img');e.className='cloud';e.src='assets/cloud'+(i%3)+'.png';const w=[176,224,272][i%3];e.style.width=w+'px';e.style.opacity=.7;sky.appendChild(e);cl.push({e,x:Math.random()*1280,y:150+Math.random()*240,v:6+Math.random()*10})}
+for(let i=0;i<3;i++){const e=document.createElement('img');e.className='kite';e.src='assets/kite'+i+'.png';e.style.width='72px';sky.appendChild(e);kt.push({e,x:[70,1120,640][i],y:[350,300,120][i],p:i*2})}
+/* kids watching the sunset (from the game's sprite sheet, back view) */
+const kids=$('#kids'),img=new Image();img.src='../play/data/chars.webp';
+const rows=[0,4,5,6,3,2,1];const kc=[];
+img.onload=()=>{rows.forEach((r,i)=>{const c=document.createElement('canvas');c.width=48;c.height=64;c.style.width='144px';c.style.height='192px';c.style.left=(120+i*150)+'px';const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(img,4*48,r*64,48,64,0,0,48,64);kids.appendChild(c);kc.push(c)})};
+let T0=performance.now();
+(function loop(now){const t=(now-T0)/1000;
+ for(const c of cl){c.x+=c.v/60;if(c.x>1300)c.x=-300;c.e.style.transform=`translate(${c.x}px,${c.y}px)`}
+ for(const k of kt)k.e.style.transform=`translate(${k.x+Math.sin(t*.8+k.p)*14}px,${k.y+Math.cos(t*.6+k.p)*10}px) rotate(${Math.sin(t+k.p)*6}deg)`;
+ kc.forEach((c,i)=>{c.style.transform=`translateY(${Math.round(Math.sin(t*1.5+i)*2)}px)`});
+ requestAnimationFrame(loop)})(performance.now());
+
+/* state */
+let screen='title',tab=0,card=0,ti=0;
+const titles=$$('#title .mb');
+function showTitle(){screen='title';$('#sky').style.opacity=1;$('#kids').style.opacity=1;$('#title').style.display='block';$('#play').style.display='none';$('#shade').style.opacity=0;sel()}
+function showPlay(){screen='play';$('#sky').style.opacity=0;$('#kids').style.opacity=.45;$('#title').style.display='none';$('#play').style.display='block';$('#shade').style.opacity=1;setTab(tab)}
+function sel(){titles.forEach((b,i)=>b.classList.toggle('on',i===ti));$$('.card').forEach((c,i)=>c.classList.toggle('sel',i===card&&tab===0))}
+function setTab(i){tab=i;$$('.tab').forEach((b,j)=>b.classList.toggle('on',i===j));$('#p0').style.display=i===0?'grid':'none';$('#p1').style.display=i===1?'block':'none';$('#p2').style.display=i===2?'block':'none';sel()}
+function fullPrompt(){$('#dl').style.display='grid'}
+function openCard(i){if(i===0)location.href='../play/';else if(i===1)location.href='../play/?ch=2'}
+function act(a){if(a==='play')showPlay();else if(a==='mm'){tab=1;showPlay()}else if(a==='dl')fullPrompt();else if(a==='exit')BataExit.ask()}
+titles.forEach((b,i)=>{b.onclick=()=>{ti=i;sel();act(b.dataset.a)}});
+$$('.tab').forEach(b=>b.onclick=()=>setTab(+b.dataset.t));
+$$('.card').forEach((c,i)=>{c.onclick=()=>{card=i;sel();if(i<2)openCard(i)}});
+$$('.row').forEach(r=>r.onclick=()=>{if(r.dataset.g==='demo')location.href='../play/';else fullPrompt()});
+$('#bk').onclick=showTitle;$('#dlx').onclick=()=>{$('#dl').style.display='none'};
+addEventListener('keydown',e=>{
+ if($('#dl').style.display==='grid'){if(e.key==='Escape')$('#dl').style.display='none';return}
+ const k=e.key;
+ if(screen==='title'){if(k==='ArrowDown')ti=(ti+1)%4;else if(k==='ArrowUp')ti=(ti+3)%4;else if(k==='Enter'||k===' ')act(titles[ti].dataset.a);else if(k==='Escape')BataExit.ask();sel()}
+ else{if(k==='Escape')showTitle();else if(k==='Tab'){e.preventDefault();setTab((tab+1)%3)}else if(tab===0){if(k==='ArrowRight')card=Math.min(2,card+1);else if(k==='ArrowLeft')card=Math.max(0,card-1);else if(k==='Enter')openCard(card);sel()}}
+});
+/* music (needs one tap to unlock on phones) */
+const mus=$('#mus');let on=true;try{on=localStorage.bbMusic!=='0'}catch(e){}
+function updSnd(){$('#snd').textContent=on?'♪ ON':'♪ OFF'}updSnd();
+$('#snd').onclick=()=>{on=!on;try{localStorage.bbMusic=on?'1':'0'}catch(e){}updSnd();on?mus.play().catch(()=>{}):mus.pause()};
+$('#tap').onclick=()=>{$('#tap').style.display='none';if(on){mus.volume=.7;mus.play().catch(()=>{})}};
+showTitle();
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))
+;(function(){var g=function(i){return document.getElementById(i)},stream=null,timer=0,home=encodeURIComponent(new URL('../menu/',location.href).href);
+function go(u){g('found').textContent='FOUND 1 GAME';g('fsub').textContent='('+u.replace(/^http:\/\//,'').replace(/\/$/,'')+')';location.href=u+'?home='+home}
+function parse(t){var m=/^http:\/\/([\w.\-]+(:\d+)?)\/?/.exec((t||'').trim());return m?'http://'+m[1]+'/':''}
+function stop(){clearInterval(timer);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}g('cam').style.display='none'}
+try{g('ip').value=localStorage.mmHost||''}catch(e){}
+g('go').onclick=function(){var v=g('ip').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!/^[\w.\-]+(:\d+)?$/.test(v)){g('scanmsg').textContent='Mali ang address. Halimbawa: 192.168.1.5';return}try{localStorage.mmHost=v}catch(e){}if(!/:\d+$/.test(v))v+=':3000';go('http://'+v+'/')};
+g('scan').onclick=async function(){if(!('BarcodeDetector' in window)||!navigator.mediaDevices){g('scanmsg').textContent='Hindi kaya ng browser na ito ang pag-scan. Gamitin ang camera app ng phone o ilagay ang address.';return}
+ try{var det=new BarcodeDetector({formats:['qr_code']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});var v=g('cam');v.srcObject=stream;v.style.display='block';await v.play();
+ timer=setInterval(async function(){try{var r=await det.detect(v);for(var i=0;i<r.length;i++){var u=parse(r[i].rawValue);if(u){stop();go(u);return}}}catch(e){}},300)}catch(e){g('scanmsg').textContent='Hindi mabuksan ang camera. Ilagay ang address.'}};
+addEventListener('pagehide',stop)})();
+
+;(function(){var dp=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+window.bataInstall=function(msg){if(dp){dp.prompt();dp=null;return}
+var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);var t=ios?'iPhone/iPad: pindutin ang SHARE (parisukat na may arrow) tapos "Add to Home Screen".':'Android: pindutin ang menu ⋮ ng browser tapos "Install app" / "Add to Home screen".';
+if(msg)msg.textContent=t;else alert(t)}})();
+;(function(){var a=document.getElementById('dli');a.onclick=function(e){e.preventDefault();bataInstall(document.getElementById('dlm'))};if(/iPhone|iPad|iPod/i.test(navigator.userAgent))document.querySelectorAll('[data-app]').forEach(function(x){x.style.display='none'})})();
+;document.getElementById('onl').onclick=function(){location.href='../online/?home='+encodeURIComponent(new URL('../menu/',location.href).href)};
+</script></body></html>

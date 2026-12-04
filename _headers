@@ -1,0 +1,12 @@
+/play/data/*
+  Cache-Control: public, max-age=604800
+/play/game.js
+  Cache-Control: public, max-age=3600
+/assets/*
+  Cache-Control: public, max-age=86400
+/multi/*
+  Cache-Control: no-cache
+/downloads/*
+  Cache-Control: public, max-age=3600
+/online/*
+  Cache-Control: no-cache

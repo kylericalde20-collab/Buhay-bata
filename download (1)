@@ -1,0 +1,5 @@
+game
+.github
+node_modules
+package.json
+capacitor.config.json
